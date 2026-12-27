@@ -1,11 +1,18 @@
 import React from 'react'
 import { CFormInput } from '@coreui/react'
-import { IMaskMixin } from 'react-imask'
-
-const CFormInputWithMask = IMaskMixin(({ inputRef, ...props }) => (
-  <CFormInput {...props} ref={inputRef} />
-))
+import { useInputMask } from '@coreui/react-input-mask'
 
 export const InputMaskCreditCardExample = () => {
-  return <CFormInputWithMask mask="0000 0000 0000 0000" />
+  const { ref } = useInputMask({ mask: '0000 0000 0000 0000' })
+
+  return (
+    <CFormInput
+      ref={ref}
+      type="text"
+      id="inputMaskCreditCard"
+      label="Card number, 16 digits"
+      inputMode="numeric"
+      autoComplete="cc-number"
+    />
+  )
 }

@@ -1,69 +1,68 @@
 ---
 title: "React Input Mask"
 name: "Input mask"
-description: "React input masks allow you to regulate the format of data entered. You can enhance data entry accuracy by implementing React input masks for fields with consistent formatting requirements. This ensures that users input data correctly, such as accurately formatted phone numbers in a designated phone number field."
+description: "Add an input mask to React form fields. Format phone numbers, dates, card numbers and prices as the user types, and read the raw value."
 ---
 
 import { InputMaskExample } from './examples/InputMaskExample'
 import InputMaskExampleRaw from './examples/InputMaskExample.tsx?raw'
-import { InputMaskPhoneExample } from './examples/InputMaskPhoneExample'
-import InputMaskPhoneExampleRaw from './examples/InputMaskPhoneExample.tsx?raw'
 import { InputMaskCreditCardExample } from './examples/InputMaskCreditCardExample'
 import InputMaskCreditCardExampleRaw from './examples/InputMaskCreditCardExample.tsx?raw'
+import { InputMaskDateExample } from './examples/InputMaskDateExample'
+import InputMaskDateExampleRaw from './examples/InputMaskDateExample.tsx?raw'
+import { InputMaskPriceExample } from './examples/InputMaskPriceExample'
+import InputMaskPriceExampleRaw from './examples/InputMaskPriceExample.tsx?raw'
 
-## Usage
+An input mask formats the value while the user types and gives you the raw value without the formatting. CoreUI Input Mask is a separate, free package. Its `useInputMask` hook adds a mask to `<CFormInput>` or to a plain `<input>`.
 
-While CoreUI for React does not currently include a 'mask' feature, it can be enhanced by leveraging existing libraries like `react-imask` to extend the functionality of our components.
-
-To enable the extension of the `<CFormInput />` component, please ensure that you have installed `react-imask` first.
+## Installation
 
 ```bash tab={"label":"Npm"}
-npm install react-imask
+npm install @coreui/react-input-mask @coreui/input-mask
 ```
 
 ```bash tab={"label":"Yarn"}
-yarn add react-imask
+yarn add @coreui/react-input-mask @coreui/input-mask
 ```
 
-Once you have installed react-imask, you can proceed to create a custom component with a mask.
+## Usage
 
-```jsx
-import { IMaskMixin } from 'react-imask'
-```
+Pass a pattern to `useInputMask` and give the returned `ref` to the field. In a pattern, `0` is a digit and every other character here stays as written. `onValueChange` receives the text in the field as `formatted`, the value without the fixed characters as `raw`, and `complete`, which is `true` once the whole pattern is filled.
 
-```jsx
-const CFormInputWithMask = IMaskMixin(({ inputRef, ...props }) => (
-  <CFormInput
-    {...props}
-    ref={inputRef} // bind internal input
-  />
-))
-```
-
-Here is an example of a date mask for reference.
-
-<Example code={InputMaskExampleRaw} name="InputMaskExample" componentName="React Form Input Mask">
+<Example code={InputMaskExampleRaw} name="InputMaskExample" componentName="React Input Mask">
   <InputMaskExample client:only="react" />
 </Example>
 
-## Example masks
+## Examples
 
-Please take a moment to review some example masks you can use for reference. These examples serve as helpful templates for implementing input masks and can assist you in effectively controlling data entry formats.
+### Credit card
 
-### Phone
-
-This example React input mask for a phone number follows the format commonly used in North America. It consists of three groups of numbers: the area code enclosed in parentheses, followed by a space, and then the seven-digit phone number separated by a hyphen.
-
-<Example code={InputMaskPhoneExampleRaw} name="InputMaskPhoneExample" componentName="React Form Input Mask">
-  <InputMaskPhoneExample client:only="react" />
-</Example>
-
-### Credit Card
-
-The provided code snippet demonstrates an implementation of a React input mask for a credit card number using the IMask library in JavaScript. The mask is set to "0000 0000 0000 0000", indicating that the input should consist of a 16-digit credit card number with spaces separating every four digits. The component renders an input field with the specified mask, allowing users to enter credit card numbers in the desired format.
-
-<Example code={InputMaskCreditCardExampleRaw} name="InputMaskCreditCardExample" componentName="React Form Input Mask">
+<Example code={InputMaskCreditCardExampleRaw} name="InputMaskCreditCardExample" componentName="React Input Mask">
   <InputMaskCreditCardExample client:only="react" />
 </Example>
 
-For more information on how to use the input mask, you can refer to the following resource: https://imask.js.org/
+### Date
+
+`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`. Make the mask once, outside the component.
+
+<Example code={InputMaskDateExampleRaw} name="InputMaskDateExample" componentName="React Input Mask">
+  <InputMaskDateExample client:only="react" />
+</Example>
+
+### Price
+
+`numberMask` groups the thousands and adds the currency symbol. The raw value is a plain number in text, such as `1234.5`.
+
+<Example code={InputMaskPriceExampleRaw} name="InputMaskPriceExample" componentName="React Input Mask">
+  <InputMaskPriceExample client:only="react" />
+</Example>
+
+## Full documentation
+
+The [Input Mask documentation for React](https://coreui.io/input-mask/react/docs/) covers every option, including:
+
+- [patterns and your own tokens](https://coreui.io/input-mask/react/docs/guides/patterns/)
+- [dates and times](https://coreui.io/input-mask/react/docs/guides/dates/), [numbers and currencies](https://coreui.io/input-mask/react/docs/guides/numbers/) and [lists of patterns](https://coreui.io/input-mask/react/docs/guides/lists/)
+- [controlled fields and forms](https://coreui.io/input-mask/react/docs/guides/forms/)
+- [accessibility](https://coreui.io/input-mask/react/docs/guides/accessibility/)
+- [the `useInputMask` API](https://coreui.io/input-mask/react/docs/api/use-input-mask/)
