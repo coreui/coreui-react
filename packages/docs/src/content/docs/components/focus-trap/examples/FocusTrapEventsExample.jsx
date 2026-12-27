@@ -3,7 +3,7 @@ import { CAlert, CButton, CFocusTrap } from '@coreui/react'
 
 export const FocusTrapEventsExample = () => {
   const [isActive, setIsActive] = useState(false)
-  const [events, setEvents] = useState>([])
+  const [events, setEvents] = useState([])
 
   const addEvent = useCallback((event) => {
     const timestamp = new Date().toLocaleTimeString()
