@@ -18,7 +18,7 @@
     "@coreui/coreui": "^5.10.0",
     "@coreui/icons": "^3.1.0",
     "@coreui/input-mask": "^0.1.0",
-    "@coreui/internal-links": "^5.2.0",
+    "@coreui/internal-links": "^5.3.0",
     "@coreui/react-input-mask": "^0.1.0",
     "@coreui/react-scroll-area": "^0.1.0",
     "@coreui/scroll-area": "^0.1.0",
