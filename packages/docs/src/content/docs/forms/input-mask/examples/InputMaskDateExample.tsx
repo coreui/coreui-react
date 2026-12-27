@@ -9,7 +9,13 @@ export const InputMaskDateExample = () => {
   const [result, setResult] = useState('')
   const { ref } = useInputMask({
     mask: birthday,
-    onValueChange: ({ complete, raw }) => setResult(complete ? raw : ''),
+    onValueChange: ({ complete, raw }) => {
+      if (complete) {
+        setResult(`Raw value: ${raw}`)
+      } else {
+        setResult(raw.length === 10 ? 'This date does not exist or is before 1900' : '')
+      }
+    },
   })
 
   return (
@@ -21,8 +27,11 @@ export const InputMaskDateExample = () => {
         label="Date of birth, MM/DD/YYYY"
         inputMode="decimal"
         autoComplete="bday"
+        aria-describedby="inputMaskDateResult"
       />
-      <div className="mt-2">Raw value: {result}</div>
+      <output className="d-block mt-2" id="inputMaskDateResult">
+        {result}
+      </output>
     </>
   )
 }

@@ -2,6 +2,8 @@
 title: "React Input Mask"
 name: "Input mask"
 description: "Add an input mask to React form fields. Format phone numbers, dates, card numbers and prices as the user types, and read the raw value."
+otherFrameworks:
+  - input-mask
 ---
 
 import { InputMaskExample } from './examples/InputMaskExample'
@@ -43,7 +45,7 @@ Pass a pattern to `useInputMask` and give the returned `ref` to the field. In a 
 
 ### Date
 
-`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`. Make the mask once, outside the component.
+`dateMask` checks that the date exists and fits between `min` and `max`. The raw value is an ISO string, such as `2019-05-16`. The field keeps an impossible date as typed, so the user can correct any part of it. That date is never `complete`, and the example shows a message instead of the raw value. Make the mask once, outside the component.
 
 <Example code={InputMaskDateExampleRaw} name="InputMaskDateExample" componentName="React Input Mask">
   <InputMaskDateExample client:only="react" />
