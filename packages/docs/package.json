@@ -17,7 +17,11 @@
     "@coreui/chartjs": "^4.2.0",
     "@coreui/coreui": "^5.10.0",
     "@coreui/icons": "^3.1.0",
+    "@coreui/input-mask": "^0.1.0",
     "@coreui/internal-links": "^5.2.0",
+    "@coreui/react-input-mask": "^0.1.0",
+    "@coreui/react-scroll-area": "^0.1.0",
+    "@coreui/scroll-area": "^0.1.0",
     "@coreui/utils": "^2.0.2",
     "@popperjs/core": "^2.11.8",
     "astro": "^7.4.13",
@@ -25,7 +29,6 @@
     "prop-types": "^15.8.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-imask": "^7.6.1",
     "sass": "^1.108.2"
   },
   "devDependencies": {

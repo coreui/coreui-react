@@ -1,18 +1,24 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { CFormInput } from '@coreui/react'
-import { IMaskMixin } from 'react-imask'
-
-const CFormInputWithMask = IMaskMixin(({ inputRef, ...props }) => (
-  <CFormInput {...props} ref={inputRef} />
-))
+import { useInputMask } from '@coreui/react-input-mask'
 
 export const InputMaskExample = () => {
+  const [raw, setRaw] = useState('')
+  const { ref } = useInputMask({
+    mask: '+1 (000) 000-0000',
+    onValueChange: (state) => setRaw(state.raw),
+  })
+
   return (
-    <CFormInputWithMask
-      mask={Date}
-      min={new Date(1990, 0, 1)}
-      max={new Date(2020, 0, 1)}
-      lazy={false}
-    />
+    <>
+      <CFormInput
+        ref={ref}
+        type="tel"
+        id="inputMaskPhone"
+        label="Phone number, 10 digits"
+        autoComplete="tel"
+      />
+      <div className="mt-2">Raw value: {raw}</div>
+    </>
   )
 }

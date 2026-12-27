@@ -1,0 +1,68 @@
+---
+title: "React Scroll Area"
+name: "Scroll area"
+description: "Add a custom scrollbar to a list, a sidebar or a table in React while keeping native scrolling."
+---
+
+import '@coreui/scroll-area/styles.css'
+import { ScrollAreaExample } from './examples/ScrollAreaExample'
+import ScrollAreaExampleRaw from './examples/ScrollAreaExample.tsx?raw'
+import { ScrollAreaHorizontalExample } from './examples/ScrollAreaHorizontalExample'
+import ScrollAreaHorizontalExampleRaw from './examples/ScrollAreaHorizontalExample.tsx?raw'
+import { ScrollAreaTableExample } from './examples/ScrollAreaTableExample'
+import ScrollAreaTableExampleRaw from './examples/ScrollAreaTableExample.tsx?raw'
+
+CoreUI Scroll Area draws its own scrollbar over a container that still scrolls natively, so the wheel, touch gestures and the keyboard work as before. It is a separate, free package with the `<CScrollArea>` component.
+
+## Installation
+
+```bash tab={"label":"Npm"}
+npm install @coreui/react-scroll-area @coreui/scroll-area
+```
+
+```bash tab={"label":"Yarn"}
+yarn add @coreui/react-scroll-area @coreui/scroll-area
+```
+
+Load the stylesheet once, in the entry point of your application:
+
+```js
+import '@coreui/scroll-area/styles.css'
+```
+
+## Usage
+
+Give `<CScrollArea>` a height and put the content inside. Without a limit on its height it grows with the content and never scrolls vertically. `ariaLabel` names the area for screen readers.
+
+<Example code={ScrollAreaExampleRaw} name="ScrollAreaExample" componentName="React Scroll Area">
+  <ScrollAreaExample client:only="react" />
+</Example>
+
+By default the scrollbar shows while the user scrolls or points at the area. With `visibility="auto"`, as in the examples on this page, it stays visible whenever the content overflows. Devices without a fine pointer, such as phones, and forced colors mode keep the system scrollbar.
+
+## Examples
+
+### Horizontal
+
+<Example code={ScrollAreaHorizontalExampleRaw} name="ScrollAreaHorizontalExample" componentName="React Scroll Area">
+  <ScrollAreaHorizontalExample client:only="react" />
+</Example>
+
+### Both directions
+
+A wide table scrolls in both directions with `orientation="both"`.
+
+<Example code={ScrollAreaTableExampleRaw} name="ScrollAreaTableExample" componentName="React Scroll Area">
+  <ScrollAreaTableExample client:only="react" />
+</Example>
+
+## Full documentation
+
+The [Scroll Area documentation for React](https://coreui.io/scroll-area/react/docs/) covers every option, including:
+
+- [orientation](https://coreui.io/scroll-area/react/docs/guides/orientation/)
+- [reading and setting the scroll position](https://coreui.io/scroll-area/react/docs/guides/scroll-position/)
+- [customizing the size and color of the scrollbar](https://coreui.io/scroll-area/react/docs/guides/customizing/)
+- [right-to-left layouts](https://coreui.io/scroll-area/react/docs/guides/rtl/)
+- [accessibility](https://coreui.io/scroll-area/react/docs/guides/accessibility/)
+- [the `CScrollArea` API](https://coreui.io/scroll-area/react/docs/api/scroll-area/)
